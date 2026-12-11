@@ -10,11 +10,22 @@ The goal is to demonstrate how Python can help organize billing investigations, 
 
 ## Current Features
 
-- Displays customer invoice records.
+## Current Features
+
+- Displays synthetic customer invoice records.
 - Identifies paid invoices.
 - Identifies unpaid invoices requiring follow-up.
 - Flags overdue invoices for escalation.
-- Provides basic investigation recommendations.
+- Identifies failed payment transactions.
+- Detects duplicate transaction IDs.
+- Validates invoice amounts.
+- Flags zero-dollar invoices for investigation.
+- Identifies negative invoice amounts requiring review.
+- Places invoices with invalid amounts on HOLD.
+- Generates an automated investigation summary.
+- Tracks total invoices reviewed.
+- Counts invoices on HOLD.
+- Tracks duplicate transactions, failed payments, and payment follow-ups.
 
 ## Technologies
 
