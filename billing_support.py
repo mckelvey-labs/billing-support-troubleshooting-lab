@@ -14,116 +14,174 @@ invoices = [
     {"invoice_id": "INV-1007", "transaction_id": "TXN-5007", "customer": "Riverbend Clinic", "amount": -150.00, "status": "UNPAID"},
 ]
 
-# Track transaction IDs to detect duplicates
-seen_transactions = set()
-# Investigation summary counters
-total_invoices = 0
-hold_count = 0
-duplicate_count = 0
-failed_count = 0
-follow_up_count = 0
-print("\nINVOICE INVESTIGATION")
-print("----------------------------------------")
 
-for invoice in invoices:
-    total_invoices += 1
-    # Check for duplicate transactions
-    transaction_id = invoice["transaction_id"]
-
-    if transaction_id in seen_transactions:
-        print("\nDUPLICATE TRANSACTION DETECTED:", transaction_id)
-        duplicate_count += 1
-    else:
-        seen_transactions.add(transaction_id)
-
-    # Display invoice information
-    print("\nInvoice:", invoice["invoice_id"])
+# Display one invoice
+def display_invoice(invoice):
+    print("\nInvoice ID:", invoice["invoice_id"])
     print("Customer:", invoice["customer"])
     print("Amount: $", invoice["amount"])
-    print("Payment status:", invoice["status"])
-    # Validate invoice amount
-    if invoice["amount"] == 0:
-        print("WARNING: Zero-dollar invoice. Investigate amount.")
-    elif invoice["amount"] < 0:
-        print("INVALID: Negative invoice amount. Investigate adjustment.")
-    # Investigate payment status
-    if invoice["amount"] <= 0:
-        print("Investigation: HOLD - Resolve invoice amount discrepancy first.")
-        hold_count += 1
-    elif invoice["status"] == "PAID":
-        print("Investigation: Payment received.")
-    elif invoice["status"] == "UNPAID":
-        print("Investigation: Payment follow-up required.")
-        follow_up_count += 1
-    elif invoice["status"] == "OVERDUE":
-        print("Investigation: Escalate for overdue payment.")
-    elif invoice["status"] == "FAILED":
-        print("Investigation: Payment failed. Investigate payment processing.")
-        failed_count += 1
-        # Search for an invoice
-print("\n========================================")
-print("       INVOICE SEARCH")
-print("========================================")
+    print("Payment Status:", invoice["status"])
 
-search_id = input("Enter invoice ID to search: ")
-search_customer = input("Enter customer name to search: ")
-# Find matching invoice
-found = False
 
-for invoice in invoices:
-    if invoice["invoice_id"] == search_id:
-        found = True
-        print("\nINVOICE FOUND")
-        print("Invoice ID:", invoice["invoice_id"])
+# Run the original investigation
+def run_investigation():
+    seen_transactions = set()
+
+    total_invoices = 0
+    hold_count = 0
+    duplicate_count = 0
+    failed_count = 0
+    follow_up_count = 0
+
+    print("\nINVOICE INVESTIGATION")
+    print("----------------------------------------")
+
+    for invoice in invoices:
+        total_invoices += 1
+
+        transaction_id = invoice["transaction_id"]
+
+        if transaction_id in seen_transactions:
+            print("\nDUPLICATE TRANSACTION DETECTED:", transaction_id)
+            duplicate_count += 1
+        else:
+            seen_transactions.add(transaction_id)
+
+        print("\nInvoice:", invoice["invoice_id"])
         print("Customer:", invoice["customer"])
         print("Amount: $", invoice["amount"])
-        print("Payment Status:", invoice["status"])
+        print("Payment status:", invoice["status"])
 
-if not found:
-    print("\nNo matching invoice found.")
-    # Search invoices by customer name
-customer_found = False
+        if invoice["amount"] == 0:
+            print("WARNING: Zero-dollar invoice. Investigate amount.")
+        elif invoice["amount"] < 0:
+            print("INVALID: Negative invoice amount. Investigate adjustment.")
 
-for invoice in invoices:
-    if invoice["customer"].lower() == search_customer.lower():
-        customer_found = True
-        print("\nCUSTOMER INVOICE FOUND")
-        print("Invoice ID:", invoice["invoice_id"])
-        print("Customer:", invoice["customer"])
-        print("Amount: $", invoice["amount"])
-        print("Payment Status:", invoice["status"])
+        if invoice["amount"] <= 0:
+            print("Investigation: HOLD - Resolve invoice amount discrepancy first.")
+            hold_count += 1
+        elif invoice["status"] == "PAID":
+            print("Investigation: Payment received.")
+        elif invoice["status"] == "UNPAID":
+            print("Investigation: Payment follow-up required.")
+            follow_up_count += 1
+        elif invoice["status"] == "OVERDUE":
+            print("Investigation: Escalate for overdue payment.")
+        elif invoice["status"] == "FAILED":
+            print("Investigation: Payment failed. Investigate payment processing.")
+            failed_count += 1
 
-if not customer_found:
-    print("\nNo invoices found for that customer.")
-    # Filter invoices by payment status
-print("\n========================================")
-print("       PAYMENT STATUS FILTER")
-print("========================================")
+    print("\n========================================")
+    print("       INVESTIGATION SUMMARY")
+    print("========================================")
 
-search_status = input("Enter payment status (PAID, UNPAID, OVERDUE, FAILED): ")
+    print("Total invoices reviewed:", total_invoices)
+    print("Invoices placed on HOLD:", hold_count)
+    print("Duplicate transactions:", duplicate_count)
+    print("Failed payments:", failed_count)
+    print("Payment follow-ups required:", follow_up_count)
 
-status_found = False
+    print("\n========================================")
+    print("       INVESTIGATION COMPLETE")
+    print("========================================")
 
-for invoice in invoices:
-    if invoice["status"].lower() == search_status.lower():
-        status_found = True
-        print("\nMATCHING INVOICE")
-        print("Invoice ID:", invoice["invoice_id"])
-        print("Customer:", invoice["customer"])
-        print("Amount: $", invoice["amount"])
-        print("Payment Status:", invoice["status"])
 
-if not status_found:
-    print("\nNo invoices found with that payment status.")
-print("\n========================================")
-print("       INVESTIGATION SUMMARY")
-print("========================================")
+# Search by invoice ID
+def search_invoice():
+    search_id = input("\nEnter invoice ID to search: ").strip().upper()
 
-print("Total invoices reviewed:", total_invoices)
-print("Invoices placed on HOLD:", hold_count)
-print("Duplicate transactions:", duplicate_count)
-print("Failed payments:", failed_count)
-print("Payment follow-ups required:", follow_up_count)
-print("\n========================================")
-print("       INVESTIGATION COMPLETE")
-print("========================================")
+    found = False
+
+    for invoice in invoices:
+        if invoice["invoice_id"] == search_id:
+            found = True
+            print("\nINVOICE FOUND")
+            display_invoice(invoice)
+
+    if not found:
+        print("\nNo matching invoice found.")
+
+
+# Search by customer name
+def search_customer():
+    search_name = input("\nEnter customer name to search: ").strip().lower()
+
+    customer_found = False
+
+    for invoice in invoices:
+        if invoice["customer"].lower() == search_name:
+            customer_found = True
+            print("\nCUSTOMER INVOICE FOUND")
+            display_invoice(invoice)
+
+    if not customer_found:
+        print("\nNo invoices found for that customer.")
+
+
+# Filter by payment status
+def filter_by_status():
+    search_status = input(
+        "\nEnter payment status (PAID, UNPAID, OVERDUE, FAILED): "
+    ).strip().upper()
+
+    valid_statuses = ["PAID", "UNPAID", "OVERDUE", "FAILED"]
+
+    if search_status not in valid_statuses:
+        print("\nInvalid payment status.")
+        return
+
+    status_found = False
+
+    for invoice in invoices:
+        if invoice["status"] == search_status:
+            status_found = True
+            print("\nMATCHING INVOICE")
+            display_invoice(invoice)
+
+    if not status_found:
+        print("\nNo invoices found with that payment status.")
+
+
+# View all invoices
+def view_all_invoices():
+    print("\n========================================")
+    print("             ALL INVOICES")
+    print("========================================")
+
+    for invoice in invoices:
+        display_invoice(invoice)
+
+
+# Main application menu
+def show_menu():
+    while True:
+        print("\n========================================")
+        print("     BILLING SUPPORT INVESTIGATION")
+        print("========================================")
+        print("1. Search by Invoice ID")
+        print("2. Search by Customer")
+        print("3. Filter by Payment Status")
+        print("4. View All Invoices")
+        print("5. Exit")
+
+        choice = input("\nEnter your choice: ").strip()
+
+        if choice == "1":
+            search_invoice()
+        elif choice == "2":
+            search_customer()
+        elif choice == "3":
+            filter_by_status()
+        elif choice == "4":
+            view_all_invoices()
+        elif choice == "5":
+            print("\nThank you for using Billing Support Investigator.")
+            print("Application closed.")
+            break
+        else:
+            print("\nInvalid selection. Please choose 1 through 5.")
+
+
+# Start the application
+run_investigation()
+show_menu()
