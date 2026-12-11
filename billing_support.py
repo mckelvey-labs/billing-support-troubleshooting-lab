@@ -60,6 +60,61 @@ for invoice in invoices:
     elif invoice["status"] == "FAILED":
         print("Investigation: Payment failed. Investigate payment processing.")
         failed_count += 1
+        # Search for an invoice
+print("\n========================================")
+print("       INVOICE SEARCH")
+print("========================================")
+
+search_id = input("Enter invoice ID to search: ")
+search_customer = input("Enter customer name to search: ")
+# Find matching invoice
+found = False
+
+for invoice in invoices:
+    if invoice["invoice_id"] == search_id:
+        found = True
+        print("\nINVOICE FOUND")
+        print("Invoice ID:", invoice["invoice_id"])
+        print("Customer:", invoice["customer"])
+        print("Amount: $", invoice["amount"])
+        print("Payment Status:", invoice["status"])
+
+if not found:
+    print("\nNo matching invoice found.")
+    # Search invoices by customer name
+customer_found = False
+
+for invoice in invoices:
+    if invoice["customer"].lower() == search_customer.lower():
+        customer_found = True
+        print("\nCUSTOMER INVOICE FOUND")
+        print("Invoice ID:", invoice["invoice_id"])
+        print("Customer:", invoice["customer"])
+        print("Amount: $", invoice["amount"])
+        print("Payment Status:", invoice["status"])
+
+if not customer_found:
+    print("\nNo invoices found for that customer.")
+    # Filter invoices by payment status
+print("\n========================================")
+print("       PAYMENT STATUS FILTER")
+print("========================================")
+
+search_status = input("Enter payment status (PAID, UNPAID, OVERDUE, FAILED): ")
+
+status_found = False
+
+for invoice in invoices:
+    if invoice["status"].lower() == search_status.lower():
+        status_found = True
+        print("\nMATCHING INVOICE")
+        print("Invoice ID:", invoice["invoice_id"])
+        print("Customer:", invoice["customer"])
+        print("Amount: $", invoice["amount"])
+        print("Payment Status:", invoice["status"])
+
+if not status_found:
+    print("\nNo invoices found with that payment status.")
 print("\n========================================")
 print("       INVESTIGATION SUMMARY")
 print("========================================")
