@@ -1,56 +1,62 @@
+
 # Billing Support Troubleshooting Lab
 
-A Python-based billing investigation application demonstrating practical billing support and troubleshooting workflows.
+A Python-based billing investigation application demonstrating practical billing support, invoice troubleshooting, and payment investigation workflows.
 
 ## Project Overview
 
 This project simulates common billing support scenarios using fictional customer and invoice records.
 
-The goal is to demonstrate how Python can help organize billing investigations, identify payment issues, and support consistent case handling.
+The goal is to demonstrate how Python can help organize billing investigations, identify payment issues, validate invoice data, and support consistent case handling.
 
-## Current Features
-
-## Current Features
+## Features
 
 - Displays synthetic customer invoice records.
+- Searches invoices by invoice ID.
+- Searches invoices by customer name.
+- Filters invoices by payment status.
 - Identifies paid invoices.
 - Identifies unpaid invoices requiring follow-up.
 - Flags overdue invoices for escalation.
 - Identifies failed payment transactions.
 - Detects duplicate transaction IDs.
 - Validates invoice amounts.
-- Flags zero-dollar invoices for investigation.
-- Identifies negative invoice amounts requiring review.
+- Flags zero-dollar and negative invoice amounts for investigation.
 - Places invoices with invalid amounts on HOLD.
 - Generates an automated investigation summary.
-- Tracks total invoices reviewed.
-- Counts invoices on HOLD.
-- Tracks duplicate transactions, failed payments, and payment follow-ups.
+- Tracks total invoices reviewed, holds, duplicate transactions, failed payments, and payment follow-ups.
+- Provides an interactive menu for navigating application functions.
+- Handles invalid menu selections and payment status entries.
 
 ## Technologies
 
 - Python 3
+- Visual Studio Code
 - Git
 - GitHub
-- Visual Studio Code
 
 ## How to Run
 
 1. Install Python 3.
 2. Clone or download this repository.
 3. Open the project folder in VS Code.
-4. Run:
+4. Run the application:
 
 ```bash
 python billing_support.py
 ```
 
+5. Follow the interactive menu.
+
 ## Development Roadmap
 
-- [ ] Initial invoice investigation
-- [ ] Failed payment detection
-- [ ] Duplicate transaction detection
-- [ ] Invoice discrepancy analysis
+- [x] Initial invoice investigation
+- [x] Failed payment detection
+- [x] Duplicate transaction detection
+- [x] Invoice amount validation
+- [x] Invoice and customer searches
+- [x] Payment status filtering
+- [x] Menu-driven application
 - [ ] Automated support case classification
 - [ ] Escalation recommendations
 - [ ] SQL integration
@@ -58,7 +64,7 @@ python billing_support.py
 
 ## Data and Privacy
 
-All demonstration records are fictional. No real customer, patient, or employer information is used.
+All demonstration records are fictional. No real customer, patient, employer, or confidential billing information is used.
 
 ## About
 
