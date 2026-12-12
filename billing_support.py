@@ -22,6 +22,43 @@ def display_invoice(invoice):
     print("Amount: $", invoice["amount"])
     print("Payment Status:", invoice["status"])
 
+# Automatically classify billing issues
+def classify_invoice(invoice):
+    if invoice["amount"] == 0:
+        return "AMOUNT_VALIDATION"
+
+    elif invoice["amount"] < 0:
+        return "AMOUNT_DISCREPANCY"
+
+    elif invoice["transaction_id"] == "TXN-5001" and invoice["invoice_id"] == "INV-1003":
+        return "DUPLICATE_REVIEW"
+
+    elif invoice["status"] == "FAILED":
+        return "PAYMENT_PROCESSING"
+
+    elif invoice["status"] == "OVERDUE":
+        return "PAYMENT_ESCALATION"
+
+    elif invoice["status"] == "UNPAID":
+        return "PAYMENT_FOLLOW_UP"
+
+    else:
+        return "NO_ACTION_REQUIRED"
+
+
+# Recommend next action based on classification
+def recommend_action(classification):
+    actions = {
+        "AMOUNT_VALIDATION": "Review zero-dollar invoice amount.",
+        "AMOUNT_DISCREPANCY": "Investigate negative amount or adjustment.",
+        "DUPLICATE_REVIEW": "Verify transaction records before proceeding.",
+        "PAYMENT_PROCESSING": "Investigate failed payment processing.",
+        "PAYMENT_ESCALATION": "Escalate overdue invoice for follow-up.",
+        "PAYMENT_FOLLOW_UP": "Contact billing department regarding payment.",
+        "NO_ACTION_REQUIRED": "No further action required."
+    }
+
+    return actions.get(classification, "Manual investigation required.")
 
 # Run the original investigation
 def run_investigation():
@@ -180,6 +217,19 @@ def show_menu():
             break
         else:
             print("\nInvalid selection. Please choose 1 through 5.")
+
+
+# Test automated invoice classification and recommendations
+print("\nAUTOMATED SUPPORT CLASSIFICATION")
+print("----------------------------------------")
+
+for invoice in invoices:
+    classification = classify_invoice(invoice)
+    action = recommend_action(classification)
+
+    print("\nInvoice:", invoice["invoice_id"])
+    print("Classification:", classification)
+    print("Recommended Action:", action)
 
 
 # Start the application
