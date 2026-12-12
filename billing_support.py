@@ -12,6 +12,13 @@ invoices = [
     {"invoice_id": "INV-1005", "transaction_id": "TXN-5005", "customer": "Pine Valley Clinic", "amount": 625.00, "status": "FAILED"},
     {"invoice_id": "INV-1006", "transaction_id": "TXN-5006", "customer": "Oak Valley Medical", "amount": 0.00, "status": "UNPAID"},
     {"invoice_id": "INV-1007", "transaction_id": "TXN-5007", "customer": "Riverbend Clinic", "amount": -150.00, "status": "UNPAID"},
+        {
+        "invoice_id": "INV-1008",
+        "customer": "Blue Ridge Clinic",
+        "amount": 350.0,
+        "status": "PAID",
+        "transaction_id": "TXN-5002"
+    }
 ]
 
 
@@ -21,16 +28,33 @@ def display_invoice(invoice):
     print("Customer:", invoice["customer"])
     print("Amount: $", invoice["amount"])
     print("Payment Status:", invoice["status"])
+# Identify duplicate transaction IDs
+def find_duplicate_transactions():
+    transaction_counts = {}
 
+    for invoice in invoices:
+        transaction_id = invoice["transaction_id"]
+
+        transaction_counts[transaction_id] = (
+            transaction_counts.get(transaction_id, 0) + 1
+        )
+
+    duplicates = set()
+
+    for transaction_id, count in transaction_counts.items():
+        if count > 1:
+            duplicates.add(transaction_id)
+
+    return duplicates
 # Automatically classify billing issues
-def classify_invoice(invoice):
+def classify_invoice(invoice, duplicate_transactions):
     if invoice["amount"] == 0:
         return "AMOUNT_VALIDATION"
 
     elif invoice["amount"] < 0:
         return "AMOUNT_DISCREPANCY"
 
-    elif invoice["transaction_id"] == "TXN-5001" and invoice["invoice_id"] == "INV-1003":
+    elif invoice["transaction_id"] in duplicate_transactions:
         return "DUPLICATE_REVIEW"
 
     elif invoice["status"] == "FAILED":
@@ -62,13 +86,15 @@ def recommend_action(classification):
 
 # Run the original investigation
 def run_investigation():
-    seen_transactions = set()
+    duplicate_transactions = find_duplicate_transactions()
 
     total_invoices = 0
     hold_count = 0
     duplicate_count = 0
     failed_count = 0
     follow_up_count = 0
+    escalation_count = 0
+    no_action_count = 0
 
     print("\nINVOICE INVESTIGATION")
     print("----------------------------------------")
@@ -76,37 +102,34 @@ def run_investigation():
     for invoice in invoices:
         total_invoices += 1
 
-        transaction_id = invoice["transaction_id"]
+        classification = classify_invoice(
+            invoice, duplicate_transactions
+        )
 
-        if transaction_id in seen_transactions:
-            print("\nDUPLICATE TRANSACTION DETECTED:", transaction_id)
-            duplicate_count += 1
-        else:
-            seen_transactions.add(transaction_id)
+        action = recommend_action(classification)
 
-        print("\nInvoice:", invoice["invoice_id"])
-        print("Customer:", invoice["customer"])
-        print("Amount: $", invoice["amount"])
-        print("Payment status:", invoice["status"])
+        display_invoice(invoice)
 
-        if invoice["amount"] == 0:
-            print("WARNING: Zero-dollar invoice. Investigate amount.")
-        elif invoice["amount"] < 0:
-            print("INVALID: Negative invoice amount. Investigate adjustment.")
+        print("Classification:", classification)
+        print("Recommended Action:", action)
 
-        if invoice["amount"] <= 0:
-            print("Investigation: HOLD - Resolve invoice amount discrepancy first.")
+        if classification in ("AMOUNT_VALIDATION", "AMOUNT_DISCREPANCY"):
             hold_count += 1
-        elif invoice["status"] == "PAID":
-            print("Investigation: Payment received.")
-        elif invoice["status"] == "UNPAID":
-            print("Investigation: Payment follow-up required.")
-            follow_up_count += 1
-        elif invoice["status"] == "OVERDUE":
-            print("Investigation: Escalate for overdue payment.")
-        elif invoice["status"] == "FAILED":
-            print("Investigation: Payment failed. Investigate payment processing.")
+
+        elif classification == "DUPLICATE_REVIEW":
+            duplicate_count += 1
+
+        elif classification == "PAYMENT_PROCESSING":
             failed_count += 1
+
+        elif classification == "PAYMENT_FOLLOW_UP":
+            follow_up_count += 1
+
+        elif classification == "PAYMENT_ESCALATION":
+            escalation_count += 1
+
+        elif classification == "NO_ACTION_REQUIRED":
+            no_action_count += 1
 
     print("\n========================================")
     print("       INVESTIGATION SUMMARY")
@@ -114,14 +137,16 @@ def run_investigation():
 
     print("Total invoices reviewed:", total_invoices)
     print("Invoices placed on HOLD:", hold_count)
-    print("Duplicate transactions:", duplicate_count)
-    print("Failed payments:", failed_count)
+    print("Unique duplicate transaction IDs:", len(duplicate_transactions))
+    print("Invoices requiring duplicate review:", duplicate_count)
+    print("Payment processing cases:", failed_count)
     print("Payment follow-ups required:", follow_up_count)
+    print("Payment escalations required:", escalation_count)
+    print("Invoices requiring no action:", no_action_count)
 
     print("\n========================================")
     print("       INVESTIGATION COMPLETE")
     print("========================================")
-
 
 # Search by invoice ID
 def search_invoice():
@@ -219,17 +244,7 @@ def show_menu():
             print("\nInvalid selection. Please choose 1 through 5.")
 
 
-# Test automated invoice classification and recommendations
-print("\nAUTOMATED SUPPORT CLASSIFICATION")
-print("----------------------------------------")
 
-for invoice in invoices:
-    classification = classify_invoice(invoice)
-    action = recommend_action(classification)
-
-    print("\nInvoice:", invoice["invoice_id"])
-    print("Classification:", classification)
-    print("Recommended Action:", action)
 
 
 # Start the application
