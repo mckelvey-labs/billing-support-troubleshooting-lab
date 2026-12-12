@@ -1,7 +1,5 @@
 
-print("========================================")
-print("       BILLING SUPPORT INVESTIGATOR")
-print("========================================")
+
 
 # Synthetic billing records
 invoices = [
@@ -18,6 +16,13 @@ invoices = [
         "amount": 350.0,
         "status": "PAID",
         "transaction_id": "TXN-5002"
+    },
+    {
+        "invoice_id": "INV-1009",
+        "transaction_id": "TXN-5009",
+        "customer": "Cedar Valley Medical",
+        "amount": 575.00,
+        "status": "UNKNOWN"
     }
 ]
 
@@ -29,10 +34,10 @@ def display_invoice(invoice):
     print("Amount: $", invoice["amount"])
     print("Payment Status:", invoice["status"])
 # Identify duplicate transaction IDs
-def find_duplicate_transactions():
+def find_duplicate_transactions(invoice_records):
     transaction_counts = {}
 
-    for invoice in invoices:
+    for invoice in invoice_records:
         transaction_id = invoice["transaction_id"]
 
         transaction_counts[transaction_id] = (
@@ -65,9 +70,10 @@ def classify_invoice(invoice, duplicate_transactions):
 
     elif invoice["status"] == "UNPAID":
         return "PAYMENT_FOLLOW_UP"
-
-    else:
+    elif invoice["status"] == "PAID":
         return "NO_ACTION_REQUIRED"
+    else:
+        return "STATUS_VALIDATION"
 
 
 # Recommend next action based on classification
@@ -79,14 +85,15 @@ def recommend_action(classification):
         "PAYMENT_PROCESSING": "Investigate failed payment processing.",
         "PAYMENT_ESCALATION": "Escalate overdue invoice for follow-up.",
         "PAYMENT_FOLLOW_UP": "Contact billing department regarding payment.",
-        "NO_ACTION_REQUIRED": "No further action required."
+        "NO_ACTION_REQUIRED": "No further action required.",
+        "STATUS_VALIDATION": "Verify payment status and investigate unrecognized values."
     }
 
     return actions.get(classification, "Manual investigation required.")
 
 # Run the original investigation
 def run_investigation():
-    duplicate_transactions = find_duplicate_transactions()
+    duplicate_transactions = find_duplicate_transactions(invoices)
 
     total_invoices = 0
     hold_count = 0
@@ -95,6 +102,7 @@ def run_investigation():
     follow_up_count = 0
     escalation_count = 0
     no_action_count = 0
+    status_validation_cases = 0
 
     print("\nINVOICE INVESTIGATION")
     print("----------------------------------------")
@@ -131,6 +139,9 @@ def run_investigation():
         elif classification == "NO_ACTION_REQUIRED":
             no_action_count += 1
 
+        elif classification == "STATUS_VALIDATION":
+            status_validation_cases += 1
+
     print("\n========================================")
     print("       INVESTIGATION SUMMARY")
     print("========================================")
@@ -143,6 +154,7 @@ def run_investigation():
     print("Payment follow-ups required:", follow_up_count)
     print("Payment escalations required:", escalation_count)
     print("Invoices requiring no action:", no_action_count)
+    print("Status validation cases:", status_validation_cases)
 
     print("\n========================================")
     print("       INVESTIGATION COMPLETE")
@@ -248,5 +260,10 @@ def show_menu():
 
 
 # Start the application
-run_investigation()
-show_menu()
+if __name__ == "__main__":
+    print("========================================")
+    print("       BILLING SUPPORT INVESTIGATOR")
+    print("========================================")
+
+    run_investigation()
+    show_menu()
