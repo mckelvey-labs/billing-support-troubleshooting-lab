@@ -1,5 +1,7 @@
 # Billing Support Troubleshooting Lab
 
+[![Python Automated Tests](https://github.com/mckelvey-labs/billing-support-troubleshooting-lab/actions/workflows/python-tests.yml/badge.svg?branch=main)](https://github.com/mckelvey-labs/billing-support-troubleshooting-lab/actions/workflows/python-tests.yml)
+
 A Python-based billing investigation and automated decision-support application demonstrating practical billing operations, invoice troubleshooting, payment investigation, business rules engineering, and automated software testing.
 
 ## Project Overview
