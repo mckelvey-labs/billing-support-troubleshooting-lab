@@ -281,5 +281,7 @@ class TestBillingSupport(unittest.TestCase):
         self.assertIn("Payment escalations required: 1", output)
         self.assertIn("Invoices requiring no action: 0", output)
         self.assertIn("Status validation cases: 1", output)
+    def test_intentional_ci_failure(self):
+        self.assertEqual(1, 2)
 if __name__ == "__main__":
     unittest.main()
