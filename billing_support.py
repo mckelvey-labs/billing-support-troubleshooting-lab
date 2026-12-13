@@ -1,30 +1,8 @@
 
+from data_loader import load_invoices
 
-
-# Synthetic billing records
-invoices = [
-    {"invoice_id": "INV-1001", "transaction_id": "TXN-5001", "customer": "Acme Health", "amount": 250.00, "status": "PAID"},
-    {"invoice_id": "INV-1002", "transaction_id": "TXN-5002", "customer": "Blue Ridge Clinic", "amount": 1500.00, "status": "UNPAID"},
-    {"invoice_id": "INV-1003", "transaction_id": "TXN-5001", "customer": "Acme Health", "amount": 450.00, "status": "PAID"},
-    {"invoice_id": "INV-1004", "transaction_id": "TXN-5004", "customer": "Summit Medical", "amount": 800.00, "status": "OVERDUE"},
-    {"invoice_id": "INV-1005", "transaction_id": "TXN-5005", "customer": "Pine Valley Clinic", "amount": 625.00, "status": "FAILED"},
-    {"invoice_id": "INV-1006", "transaction_id": "TXN-5006", "customer": "Oak Valley Medical", "amount": 0.00, "status": "UNPAID"},
-    {"invoice_id": "INV-1007", "transaction_id": "TXN-5007", "customer": "Riverbend Clinic", "amount": -150.00, "status": "UNPAID"},
-        {
-        "invoice_id": "INV-1008",
-        "customer": "Blue Ridge Clinic",
-        "amount": 350.0,
-        "status": "PAID",
-        "transaction_id": "TXN-5002"
-    },
-    {
-        "invoice_id": "INV-1009",
-        "transaction_id": "TXN-5009",
-        "customer": "Cedar Valley Medical",
-        "amount": 575.00,
-        "status": "UNKNOWN"
-    }
-]
+# Load external billing records from CSV
+invoices = load_invoices()
 
 
 # Display one invoice
