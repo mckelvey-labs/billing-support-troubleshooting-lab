@@ -98,7 +98,6 @@ The classification engine applies a defined priority hierarchy to determine the 
 
 ## Application Architecture
 
-## Application Architecture
 
 The application separates data ingestion, validation, business logic, and user interaction into distinct responsibilities.
 
@@ -150,7 +149,6 @@ Interactive User Interface
 | python-tests.yml | Continuous integration and automated test execution |
 
 The data ingestion layer rejects malformed records while allowing valid records to continue through the investigation pipeline.
-```
 
 ## Software Engineering Practices
 
@@ -190,7 +188,7 @@ The testing architecture separates business logic testing from data ingestion an
 |---|---:|
 | test_billing_support.py | 19 |
 | test_data_loader.py | 18 |
-| Total | 37 |The application includes an automated testing suite built with Python's standard `unittest` framework.
+| Total | 37 |
 
 ### Testing Coverage
 
